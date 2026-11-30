@@ -4,20 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Y7 Topic Mastery Wheel — Live Trial</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     color-scheme: light;
-    --page:#f6f7f5;
+    --page:#f4f6f8;
     --surface:#ffffff;
-    --surface-2:#eef0ed;
-    --ink:#15191c;
-    --ink-2:#555e63;
-    --ink-muted:#8a9195;
-    --border: rgba(21,25,28,0.12);
-    --border-strong: rgba(21,25,28,0.20);
-    --accent:#256abf;
-    --focus:#184f95;
+    --surface-2:#e8eef3;
+    --ink:#0f172a;
+    --ink-2:#64748b;
+    --ink-muted:#94a3b8;
+    --border: #d0d7e2;
+    --border-strong: #b8c2d0;
+    --accent:#0d9488;
+    --focus:#0f766e;
     --good:#0ca30c;
     --warning:#c98500;
     --critical:#d03b3b;
@@ -51,7 +53,7 @@
   *{box-sizing:border-box;}
   body{
     background:var(--page); color:var(--ink);
-    font-family:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-family:"IBM Plex Sans", system-ui, sans-serif;
     padding-inline:20px; padding-block:28px 40px;
   }
   .page{max-width:1180px;margin-inline:auto;display:flex;flex-direction:column;gap:24px;}
@@ -62,7 +64,7 @@
     color:var(--accent); font-weight:600; margin:0 0 6px;
   }
   h1{
-    font-family:"Newsreader", Georgia, serif; font-weight:600; font-style:italic;
+    font-family:"IBM Plex Sans", system-ui, sans-serif; font-weight:700; font-style:normal;
     font-size:clamp(26px,4vw,34px); line-height:1.1; margin:0 0 8px; text-wrap:balance; color:var(--ink);
   }
   .lede{margin:0; color:var(--ink-2); font-size:14.5px; line-height:1.55; max-width:64ch;}
@@ -72,14 +74,14 @@
     border-bottom:1px solid var(--border); padding-bottom:20px;
   }
   .header-text{flex:1 1 380px;}
-  .logout-btn{font:inherit; font-size:13px; font-weight:600; color:var(--ink-2); background:var(--surface); border:1px solid var(--border-strong); border-radius:8px; padding:8px 16px; cursor:pointer;}
+  .logout-btn{font:inherit; font-size:13px; font-weight:600; color:var(--ink-2); background:var(--surface); border:1px solid var(--border-strong); border-radius:2px; padding:8px 16px; cursor:pointer;}
   .logout-btn:hover{border-color:var(--accent); color:var(--accent);}
 
   main{display:flex; gap:24px; flex-wrap:wrap; align-items:flex-start;}
 
   .tree-card{
     flex:2 1 480px; background:var(--surface); border:1px solid var(--border);
-    border-radius:16px; padding:20px 16px 18px; display:flex; flex-direction:column; align-items:center; gap:16px;
+    border-radius:2px; padding:20px 16px 18px; display:flex; flex-direction:column; align-items:center; gap:16px;
     min-width:320px;
   }
   svg#tree{width:100%; height:auto; max-width:560px; touch-action:manipulation; overflow:visible;}
@@ -91,7 +93,7 @@
   .node.selected{stroke:var(--ink); stroke-width:3px;}
   .tier0-label{font-family:"IBM Plex Mono",monospace; font-size:8.5px; font-weight:700; fill:var(--ink); text-transform:uppercase; letter-spacing:0.01em; paint-order:stroke; stroke:var(--surface); stroke-width:1.5px; stroke-linejoin:round; pointer-events:none;}
   .strand-title{font-family:"IBM Plex Mono",monospace; font-size:11px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; pointer-events:none;}
-  .center-note{font-family:"Newsreader",serif; font-style:italic; font-size:10.5px; fill:var(--ink-muted); text-anchor:middle;}
+  .center-note{font-family:"IBM Plex Sans",sans-serif; font-style:normal; font-size:10.5px; fill:var(--ink-muted); text-anchor:middle;}
   .center-grade-num{font-family:"IBM Plex Mono",monospace; font-variant-numeric:tabular-nums; font-weight:700; font-size:34px; fill:var(--ink);}
   .center-grade-label{font-family:"IBM Plex Sans",sans-serif; font-size:8px; font-weight:600; letter-spacing:0.04em; fill:var(--accent);}
 
@@ -104,15 +106,15 @@
 
   .detail-panel{
     flex:1 1 280px; min-width:260px; background:var(--surface); border:1px solid var(--border);
-    border-radius:16px; padding:20px; display:flex; flex-direction:column; gap:14px; min-height:320px;
+    border-radius:2px; padding:20px; display:flex; flex-direction:column; gap:14px; min-height:320px;
   }
   .detail-eyebrow{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:0.07em; text-transform:uppercase; color:var(--ink-muted); font-weight:600;}
-  .detail-topic{font-family:"Newsreader", serif; font-weight:600; font-size:20px; line-height:1.25; color:var(--ink); text-wrap:balance;}
+  .detail-topic{font-family:"IBM Plex Sans", system-ui, sans-serif; font-weight:700; font-size:20px; line-height:1.25; color:var(--ink); text-wrap:balance;}
   .detail-strand{font-size:12.5px; color:var(--ink-2); display:flex; align-items:center; gap:6px;}
   .detail-strand .dot{width:8px;height:8px;border-radius:50%;display:inline-block;}
   .detail-score-row{display:flex; align-items:baseline; gap:10px; margin-top:4px;}
   .detail-score{font-family:"IBM Plex Mono",monospace; font-variant-numeric:tabular-nums; font-size:36px; font-weight:600; color:var(--ink);}
-  .band-chip{font-size:11px; font-weight:700; letter-spacing:0.03em; text-transform:uppercase; padding:3px 9px; border-radius:99px; display:inline-flex; align-items:center; gap:5px;}
+  .band-chip{font-size:11px; font-weight:700; letter-spacing:0.03em; text-transform:uppercase; padding:3px 9px; border-radius:2px; display:inline-flex; align-items:center; gap:5px;}
   .band-chip.priority{color:var(--critical); background:color-mix(in srgb, var(--critical) 14%, transparent);}
   .band-chip.developing{color:var(--warning); background:color-mix(in srgb, var(--warning) 16%, transparent);}
   .band-chip.secure{color:var(--good); background:color-mix(in srgb, var(--good) 14%, transparent);}
@@ -123,12 +125,12 @@
   .practice-box{border-top:1px dashed var(--border); padding-top:12px; display:flex; flex-direction:column; gap:8px;}
   .practice-head{display:flex; align-items:center; justify-content:space-between; gap:8px;}
   .practice-head span{font-size:10.5px; letter-spacing:0.06em; text-transform:uppercase; font-weight:600; color:var(--ink-muted);}
-  .practice-tag{font-size:10px; font-weight:600; color:var(--accent); background:color-mix(in srgb, var(--accent) 14%, transparent); padding:2px 8px; border-radius:99px;}
+  .practice-tag{font-size:10px; font-weight:600; color:var(--accent); background:color-mix(in srgb, var(--accent) 14%, transparent); padding:2px 8px; border-radius:2px;}
   .practice-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:7px;}
-  .practice-list li{font-size:12.5px; color:var(--ink); line-height:1.4; padding:8px 10px; background:var(--surface-2); border-radius:8px;}
+  .practice-list li{font-size:12.5px; color:var(--ink); line-height:1.4; padding:8px 10px; background:var(--surface-2); border-radius:2px;}
   .practice-list li b{font-family:"IBM Plex Mono",monospace; color:var(--ink-muted); font-weight:600; margin-right:4px;}
   .qa-q{display:flex; flex-wrap:wrap; align-items:baseline; gap:6px;}
-  .qa-badge{font-family:"IBM Plex Sans",sans-serif; font-size:9px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; padding:1px 6px; border-radius:99px; background:var(--surface); color:var(--ink-muted); border:1px solid var(--border);}
+  .qa-badge{font-family:"IBM Plex Sans",sans-serif; font-size:9px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; padding:1px 6px; border-radius:2px; background:var(--surface); color:var(--ink-muted); border:1px solid var(--border);}
   .qa-badge-mv{color:var(--num-8); border-color:var(--num-8);}
   .qa-badge-idq{color:var(--alg-8); border-color:var(--alg-8);}
   .qa-empty{color:var(--ink-muted); font-style:italic;}
@@ -151,13 +153,13 @@
   [hidden]{display:none !important;}
 
   /* ---- login screen ---- */
-  .login-wrap{max-width:380px; margin:12vh auto 0; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:32px 28px; display:flex; flex-direction:column; gap:14px;}
+  .login-wrap{max-width:380px; margin:12vh auto 0; background:var(--surface); border:1px solid var(--border); border-radius:2px; padding:32px 28px; display:flex; flex-direction:column; gap:14px;}
   .login-wrap h1{font-size:24px; margin-bottom:2px;}
   .login-field{display:flex; flex-direction:column; gap:5px;}
   .login-field label{font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-muted); font-weight:600;}
-  .login-field input{font:inherit; font-size:15px; padding:10px 12px; border-radius:8px; border:1px solid var(--border-strong); background:var(--surface); color:var(--ink);}
+  .login-field input{font:inherit; font-size:15px; padding:10px 12px; border-radius:2px; border:1px solid var(--border-strong); background:var(--surface); color:var(--ink);}
   .login-field input:focus-visible{outline:2px solid var(--focus); outline-offset:1px;}
-  .login-btn{font:inherit; font-size:14.5px; font-weight:700; padding:11px; border-radius:8px; border:none; background:var(--accent); color:#fff; cursor:pointer; margin-top:6px;}
+  .login-btn{font:inherit; font-size:14.5px; font-weight:700; padding:11px; border-radius:2px; border:none; background:var(--accent); color:#fff; cursor:pointer; margin-top:6px;}
   .login-btn:hover{opacity:0.9;}
   .login-btn:disabled{opacity:0.6; cursor:default;}
   .login-error{font-size:13px; color:var(--critical); min-height:1.2em;}

@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Year 8 Maths — Scheme of Work · St James</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ── Tokens ─────────────────────────────────────────────── */
 :root {
@@ -11,17 +14,18 @@
   --c2:       #1e6b4a;
   --c3:       #7b2d8b;
   --ct:       #b45309;   /* Cycle test — amber */
-  --ink:      #1a1a1a;
-  --ink-mid:  #555;
-  --ink-soft: #888;
-  --rule:     #e2e2e2;
-  --bg:       #f7f7f5;
+  --ink:      #0f172a;
+  --ink-mid:  #64748b;
+  --ink-soft: #94a3b8;
+  --rule:     #d0d7e2;
+  --bg:       #f4f6f8;
   --card:     #ffffff;
   --example:  #fffbf0;
-  --radius:   5px;
-  --shadow:   0 2px 8px rgba(0,0,0,0.07);
-  --font:     'Segoe UI', system-ui, Arial, sans-serif;
-  --mono:     'Courier New', monospace;
+  --accent:   #0d9488;
+  --radius:   2px;
+  --shadow:   0 2px 8px rgba(15,23,42,0.08);
+  --font:     'IBM Plex Sans', system-ui, sans-serif;
+  --mono:     'IBM Plex Mono', monospace;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: var(--font); background: var(--bg); color: var(--ink); min-height: 100vh; }
@@ -39,7 +43,7 @@ header .sub { font-size: 12px; color: rgba(255,255,255,0.4); }
 .back-btn {
   display: none; align-items: center; gap: 6px;
   background: rgba(255,255,255,0.1); border: none; color: #fff;
-  font-size: 12px; padding: 5px 12px; border-radius: 3px;
+  font-size: 12px; padding: 5px 12px; border-radius: var(--radius);
   cursor: pointer; margin-right: 8px; font-family: var(--font);
   transition: background 0.15s;
 }
@@ -48,7 +52,7 @@ header .sub { font-size: 12px; color: rgba(255,255,255,0.4); }
 .site-home-btn {
   display: flex; align-items: center; gap: 6px;
   background: rgba(255,255,255,0.1); border: none; color: #fff;
-  font-size: 12px; padding: 5px 12px; border-radius: 3px;
+  font-size: 12px; padding: 5px 12px; border-radius: var(--radius);
   cursor: pointer; margin-right: 8px; font-family: var(--font);
   text-decoration: none; transition: background 0.15s;
   flex-shrink: 0;
@@ -256,7 +260,7 @@ header .sub { font-size: 12px; color: rgba(255,255,255,0.4); }
 .topic-card-rule { font-size: 11px; color: var(--ink-mid); line-height: 1.5; margin-bottom: 10px; }
 .topic-card-eg {
   font-family: var(--mono); font-size: 10px; color: #555;
-  background: var(--example); padding: 6px 8px; border-radius: 3px;
+  background: var(--example); padding: 6px 8px; border-radius: var(--radius);
   line-height: 1.5;
 }
 .topic-card-eg strong { color: #b7410e; }
@@ -367,7 +371,7 @@ header .sub { font-size: 12px; color: rgba(255,255,255,0.4); }
 .pill-y10 { background: #f6ecec; color: #9a4c4c; border-color: #ecd3d3; }
 .pill-y11 { background: #ecf0f6; color: #4c6b9a; border-color: #d1dcee; }
 .pill-ks2 {
-  background: #f4f4f2; color: var(--ink-mid); border-color: var(--rule);
+  background: var(--bg); color: var(--ink-mid); border-color: var(--rule);
   cursor: default; font-weight: 500;
 }
 .prereq-empty { font-size: 12px; color: #ccc; font-style: italic; }
@@ -388,7 +392,7 @@ header .sub { font-size: 12px; color: rgba(255,255,255,0.4); }
 /* Knowledge card 3-col */
 .know-card {
   display: grid; grid-template-columns: 110px 1fr 140px;
-  border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; font-size: 11px;
+  border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; font-size: 11px;
 }
 .know-card > div { padding: 10px 12px; line-height: 1.5; }
 .know-col-heads {
@@ -410,7 +414,7 @@ header .sub { font-size: 12px; color: rgba(255,255,255,0.4); }
   display: inline-flex; align-items: center; gap: 7px;
   font-size: 13px; font-weight: 600; color: var(--c1);
   text-decoration: none; padding: 8px 14px;
-  background: #eef3fb; border-radius: 3px;
+  background: #eef3fb; border-radius: var(--radius);
   border: 1px solid #c5d8f5;
 }
 .pp-link:hover { background: #dce9f8; }
@@ -419,7 +423,7 @@ header .sub { font-size: 12px; color: rgba(255,255,255,0.4); }
 .q-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
 .q-list li {
   font-size: 12px; color: var(--ink-mid); padding: 7px 10px;
-  background: #f9f9f9; border-radius: 3px; border-left: 2px solid var(--rule);
+  background: #f9f9f9; border-radius: var(--radius); border-left: 2px solid var(--rule);
   line-height: 1.5;
 }
 .q-list .q-empty { color: #ccc; font-style: italic; border-left-color: #eee; }
@@ -443,7 +447,7 @@ header .sub { font-size: 12px; color: rgba(255,255,255,0.4); }
 }
 .topic-check {
   display: flex; align-items: center; gap: 8px; padding: 8px 10px;
-  background: #f7f7f5; border-radius: 3px; border: 1px solid var(--rule);
+  background: var(--bg); border-radius: var(--radius); border: 1px solid var(--rule);
   font-size: 12px; cursor: pointer; transition: background 0.1s;
 }
 .topic-check:hover { background: #f0f0ee; }
@@ -453,19 +457,19 @@ header .sub { font-size: 12px; color: rgba(255,255,255,0.4); }
 .output-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
 .out-btn {
   padding: 9px 18px; font-size: 12px; font-weight: 600;
-  border-radius: 3px; border: 1px solid var(--rule);
+  border-radius: var(--radius); border: 1px solid var(--rule);
   background: var(--card); cursor: pointer; font-family: var(--font);
   color: var(--ink); transition: background 0.1s;
   display: flex; align-items: center; gap: 6px;
 }
 .out-btn:hover { background: #f0f0f0; }
-.out-btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
-.out-btn.primary:hover { background: #333; }
+.out-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.out-btn.primary:hover { background: #0f766e; }
 .out-hint { font-size: 11px; color: #bbb; }
 .rev-board-cta {
   display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
   padding: 12px 14px; margin-bottom: 16px;
-  background: #f4f7fb; border: 1px solid #c5d8f5; border-radius: 3px;
+  background: #f4f7fb; border: 1px solid #c5d8f5; border-radius: var(--radius);
 }
 .rev-board-cta-title { font-size: 13px; font-weight: 700; color: var(--ink); }
 .rev-board-cta-notes { font-size: 11px; color: var(--ink-soft); margin-top: 2px; line-height: 1.5; }
@@ -486,7 +490,7 @@ header .sub { font-size: 12px; color: rgba(255,255,255,0.4); }
 }
 .print-btn {
   font-size: 11px; padding: 4px 10px; background: white;
-  border: 1px solid var(--rule); border-radius: 3px;
+  border: 1px solid var(--rule); border-radius: var(--radius);
   cursor: pointer; font-family: var(--font);
 }
 
@@ -509,20 +513,20 @@ header .sub { font-size: 12px; color: rgba(255,255,255,0.4); }
   display: inline-flex; align-items: center; gap: 7px;
   font-size: 13px; font-weight: 600; color: var(--ct);
   text-decoration: none; padding: 8px 14px;
-  background: #fef3e2; border-radius: 3px; border: 1px solid #f5c97a;
+  background: #fef3e2; border-radius: var(--radius); border: 1px solid #f5c97a;
 }
 .test-file-link:hover { background: #fde8c0; }
 .test-file-empty { font-size: 12px; color: #ccc; font-style: italic; }
 .test-notes { font-size: 12px; color: var(--ink-mid); line-height: 1.6; margin-top: 8px; }
 
 /* ── Exam preview on topic card ─────────────────────────── */
-.exam-preview{background:#f0f4ff;border:1px solid #c5d0e8;border-radius:3px;padding:8px 10px;font-size:10.5px;color:var(--ink);line-height:1.5;}
+.exam-preview{background:#f0f4ff;border:1px solid #c5d0e8;border-radius:var(--radius);padding:8px 10px;font-size:10.5px;color:var(--ink);line-height:1.5;}
 .exam-preview strong{color:var(--c1);}
 .exam-preview .marks{font-size:9px;color:var(--ink-soft);font-weight:600;margin-top:4px;}
 
 /* ── Exam question list on topic page ───────────────────── */
 .exam-q-list{list-style:none;display:flex;flex-direction:column;gap:8px;}
-.exam-q{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;background:#f0f4ff;border:1px solid #c5d0e8;border-radius:4px;font-size:12px;line-height:1.6;color:var(--ink);}
+.exam-q{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;background:#f0f4ff;border:1px solid #c5d0e8;border-radius:var(--radius);font-size:12px;line-height:1.6;color:var(--ink);}
 .exam-q .q-num{font-weight:700;color:var(--c1);flex-shrink:0;}
 .exam-q .q-marks{margin-left:auto;font-size:10px;font-weight:700;color:var(--ink-soft);background:#dde4f5;padding:1px 7px;border-radius:10px;white-space:nowrap;flex-shrink:0;}
 
@@ -574,7 +578,7 @@ header .sub { font-size: 12px; color: rgba(255,255,255,0.4); }
 .idq-back-btn {
   background: rgba(255,255,255,0.1);
   border: 1px solid rgba(255,255,255,0.25);
-  color: #fff; font-size: 12px; padding: 6px 12px; border-radius: 3px;
+  color: #fff; font-size: 12px; padding: 6px 12px; border-radius: var(--radius);
   cursor: pointer; font-family: var(--font); white-space: nowrap;
 }
 .idq-back-btn:hover { background: rgba(255,255,255,0.2); }
@@ -587,7 +591,7 @@ header .sub { font-size: 12px; color: rgba(255,255,255,0.4); }
 
 .idq-ctrl-btn {
   background: #2a2a2a; border: 1px solid #555; color: #fff;
-  font-size: 11px; font-weight: 700; padding: 7px 12px; border-radius: 3px;
+  font-size: 11px; font-weight: 700; padding: 7px 12px; border-radius: var(--radius);
   cursor: pointer; font-family: var(--font); white-space: nowrap; letter-spacing: 0.3px;
   transition: background 0.15s;
 }
@@ -762,7 +766,7 @@ header .sub { font-size: 12px; color: rgba(255,255,255,0.4); }
   color: #6b7280;
   background: #f1f2f4;
   border: 1px solid #e2e4e8;
-  border-radius: 4px;
+  border-radius: var(--radius);
   padding: 1px 5px;
   vertical-align: middle;
   letter-spacing: 0.3px;
@@ -782,7 +786,7 @@ header .sub { font-size: 12px; color: rgba(255,255,255,0.4); }
   color: #0d7a7a;
   background: #e6f7f7;
   border: 1px solid #bfe8e8;
-  border-radius: 4px;
+  border-radius: var(--radius);
   padding: 1px 5px;
   vertical-align: middle;
   letter-spacing: 0.3px;
@@ -1556,7 +1560,7 @@ function openTopicPage(cycleId, unitId, topicId, fromBack) {
       }).join('') + '</ul>'
     : '<span class="pp-empty">No exam questions added yet.</span>';
   const examLaunchBtn = (examQsList.length > 0)
-    ? '<button onclick="openExamDisplay(\'' + topic.id + '\',\'' + topic.name + '\')" style="margin-top:12px;padding:9px 20px;background:var(--ink);color:#fff;border:none;border-radius:3px;font-size:12px;font-weight:700;font-family:var(--font);cursor:pointer;letter-spacing:0.5px;">⚡ Launch Display Mode</button>'
+    ? '<button onclick="openExamDisplay(\'' + topic.id + '\',\'' + topic.name + '\')" style="margin-top:12px;padding:9px 20px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);font-size:12px;font-weight:700;font-family:var(--font);cursor:pointer;letter-spacing:0.5px;">⚡ Launch Display Mode</button>'
     : '';
   eq.innerHTML = '<div class="resource-panel-header">📝 Edexcel-Style Exam Questions</div><div class="resource-panel-body">' + eqHtml + examLaunchBtn + '</div>';
   body.appendChild(eq);
@@ -1570,7 +1574,7 @@ function openTopicPage(cycleId, unitId, topicId, fromBack) {
     : '<ul class="q-list"><li class="q-empty">Not yet added</li></ul>';
   const hasMVDisplay = !!(MV_QUESTIONS[topic.id]);
   const mvLaunchBtn = hasMVDisplay
-    ? '<button onclick="openIdqView(\'' + topic.id + '\',\'' + topic.name + '\',\'mv\')" style="margin-top:12px;padding:9px 20px;background:var(--ink);color:#fff;border:none;border-radius:3px;font-size:12px;font-weight:700;font-family:var(--font);cursor:pointer;letter-spacing:0.5px;">⚡ Launch Display Mode</button>'
+    ? '<button onclick="openIdqView(\'' + topic.id + '\',\'' + topic.name + '\',\'mv\')" style="margin-top:12px;padding:9px 20px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);font-size:12px;font-weight:700;font-family:var(--font);cursor:pointer;letter-spacing:0.5px;">⚡ Launch Display Mode</button>'
     : '';
   mv.innerHTML = '<div class="resource-panel-header">🔁 Minimally Varied Questions</div><div class="resource-panel-body">' + mvHtml + mvLaunchBtn + '</div>';
   body.appendChild(mv);
@@ -1580,7 +1584,7 @@ function openTopicPage(cycleId, unitId, topicId, fromBack) {
   const incQs = topic.resources.increasing;
   const hasIDQDisplay = !!(IDQ_QUESTIONS[topic.id]);
   const incLaunchBtn = hasIDQDisplay
-    ? '<button onclick="openIdqView(\'' + topic.id + '\',\'' + topic.name + '\',\'idq\')" style="margin-top:12px;padding:9px 20px;background:var(--ink);color:#fff;border:none;border-radius:3px;font-size:12px;font-weight:700;font-family:var(--font);cursor:pointer;letter-spacing:0.5px;">⚡ Launch Display Mode</button>'
+    ? '<button onclick="openIdqView(\'' + topic.id + '\',\'' + topic.name + '\',\'idq\')" style="margin-top:12px;padding:9px 20px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);font-size:12px;font-weight:700;font-family:var(--font);cursor:pointer;letter-spacing:0.5px;">⚡ Launch Display Mode</button>'
     : '';
   const incHtml = incQs.length > 0
     ? '<ul class="q-list">' + incQs.map((q,i) => `<li><strong>${i+1}.</strong> ${q}</li>`).join('') + '</ul>'

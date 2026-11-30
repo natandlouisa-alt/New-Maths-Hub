@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maths Hub · Style Options · Department Meeting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --y7: #16324f;
+    --y8: #0d5c63;
+    --y9: #6b4c9a;
+    --y10: #9a4c4c;
+    --y11: #4c6b9a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Source Sans 3", system-ui, sans-serif;
+    background: #12141a;
+    color: #e8e9ed;
+    line-height: 1.45;
+  }
+
+  .deck-header {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 40px 28px 28px;
+  }
+  .deck-header .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #8b90a0;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .deck-header h1 {
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: #f5f6f8;
+    max-width: 18ch;
+  }
+  .deck-header .lede {
+    margin-top: 14px;
+    max-width: 58ch;
+    color: #a8adbb;
+    font-size: 16px;
+  }
+  .constants {
+    margin-top: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    align-items: center;
+  }
+  .constants span {
+    font-size: 12px;
+    color: #8b90a0;
+  }
+  .year-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #d5d8e0;
+  }
+  .year-chip i {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+
+  .board {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 8px 28px 64px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  @media (min-width: 1100px) {
+    .board { grid-template-columns: 1fr 1fr; gap: 24px; }
+  }
+
+  .option {
+    background: #1a1d26;
+    border: 1px solid #2a2e3a;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .option-meta {
+    padding: 20px 22px 16px;
+    border-bottom: 1px solid #2a2e3a;
+  }
+  .option-meta .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #9aa1b2;
+    margin-bottom: 8px;
+  }
+  .option-meta h2 {
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: #f5f6f8;
+    letter-spacing: -0.02em;
+  }
+  .option-meta .pitch {
+    margin-top: 8px;
+    font-size: 14px;
+    color: #a8adbb;
+  }
+
+  .swatches {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+  .swatch {
+    width: 28px;
+    height: 28px;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  .type-note {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #8b90a0;
+  }
+  .type-note strong { color: #c5cad6; font-weight: 600; }
+
+  .preview-frame {
+    padding: 16px;
+    background: #0e1016;
+    flex: 1;
+  }
+
+  .mini {
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.2);
+    min-height: 280px;
+  }
+
+  .mini-header {
+    padding: 16px 18px;
+  }
+  .mini-header .brand {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .mini-header .sub {
+    font-size: 10px;
+    margin-top: 3px;
+    opacity: 0.6;
+  }
+
+  .mini-body {
+    padding: 14px 14px 16px;
+  }
+  .mini-search {
+    height: 28px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    font-size: 11px;
+    opacity: 0.7;
+  }
+  .mini-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .mini-card {
+    padding: 12px 11px;
+    position: relative;
+    overflow: hidden;
+  }
+  .mini-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .mini-card.y7::before { background: var(--y7); }
+  .mini-card.y8::before { background: var(--y8); }
+  .mini-card.y9::before { background: var(--y9); }
+  .mini-card.y10::before { background: var(--y10); }
+  .mini-card h3 {
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .mini-card p {
+    font-size: 9px;
+    margin-top: 4px;
+    opacity: 0.65;
+  }
+  .mini-cta {
+    margin-top: 10px;
+    padding: 10px 12px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .talking {
+    padding: 16px 22px 20px;
+    border-top: 1px solid #2a2e3a;
+    display: grid;
+    gap: 8px;
+  }
+  .talking p {
+    font-size: 13px;
+    color: #b4b9c7;
+  }
+  .talking strong {
+    color: #e8e9ed;
+    font-weight: 600;
+  }
+  .fit {
+    font-size: 12px;
+    color: #8b90a0;
+    padding-top: 4px;
+    border-top: 1px solid #2a2e3a;
+    margin-top: 4px;
+  }
+  .fit em { font-style: normal; color: #c5cad6; }
+
+  /* ── A Precision Studio ── */
+  .a .mini {
+    font-family: "IBM Plex Sans", sans-serif;
+    background: #f4f6f8;
+    color: #0f172a;
+  }
+  .a .mini-header { background: #0f172a; color: #fff; }
+  .a .mini-search {
+    background: #fff;
+    border: 1px solid #d0d7e2;
+    color: #64748b;
+    border-radius: 2px;
+  }
+  .a .mini-card {
+    background: #fff;
+    border: 1px solid #d0d7e2;
+    border-radius: 2px;
+  }
+  .a .mini-cta {
+    background: #0d9488;
+    color: #fff;
+    border-radius: 2px;
+  }
+
+  /* ── B Chalk & Ink ── */
+  .b .mini {
+    font-family: "Source Sans 3", sans-serif;
+    background: #f0ebe3;
+    color: #1c1917;
+  }
+  .b .mini-header {
+    background: #14532d;
+    color: #f5f0e6;
+    font-family: "Source Serif 4", Georgia, serif;
+  }
+  .b .mini-header .brand { font-weight: 600; font-size: 14px; }
+  .b .mini-search {
+    background: #faf7f2;
+    border: 1px solid #d6cfc3;
+    color: #78716c;
+    border-radius: 3px;
+  }
+  .b .mini-card {
+    background: #faf7f2;
+    border: 1px solid #d6cfc3;
+    border-radius: 3px;
+  }
+  .b .mini-card h3 {
+    font-family: "Source Serif 4", Georgia, serif;
+    font-weight: 600;
+  }
+  .b .mini-cta {
+    background: #14532d;
+    color: #f5f0e6;
+    border-radius: 3px;
+  }
+
+  /* ── C Night Projector ── */
+  .c .mini {
+    font-family: "Outfit", sans-serif;
+    background: #e8eaed;
+    color: #111;
+  }
+  .c .mini-header {
+    background: #111;
+    color: #fff;
+  }
+  .c .mini-header .brand { letter-spacing: 0.02em; }
+  .c .mini-search {
+    background: #fff;
+    border: 2px solid #111;
+    color: #666;
+    border-radius: 0;
+  }
+  .c .mini-card {
+    background: #fff;
+    border: 1px solid #111;
+    border-radius: 0;
+  }
+  .c .mini-card::before { height: 4px; }
+  .c .mini-cta {
+    background: #f5a623;
+    color: #111;
+    border-radius: 0;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* ── D Coastal Atlas ── */
+  .d .mini {
+    font-family: "DM Sans", sans-serif;
+    background: #eef2f5;
+    color: #1a2332;
+  }
+  .d .mini-header {
+    background: #1e4d6b;
+    color: #f2f7fa;
+    font-family: "Fraunces", Georgia, serif;
+  }
+  .d .mini-header .brand { font-weight: 600; font-size: 14px; }
+  .d .mini-search {
+    background: #fff;
+    border: 1px solid #c5d0da;
+    color: #6b7c8d;
+    border-radius: 8px;
+  }
+  .d .mini-card {
+    background: #fff;
+    border: 1px solid #c5d0da;
+    border-radius: 8px;
+  }
+  .d .mini-card h3 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 600;
+  }
+  .d .mini-cta {
+    background: #1e4d6b;
+    color: #f2f7fa;
+    border-radius: 8px;
+  }
+
+  .footer-note {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 28px 56px;
+    font-size: 13px;
+    color: #6e7485;
+  }
+  .footer-note strong { color: #9aa1b2; font-weight: 600; }
+
+  @media print {
+    body { background: #fff; color: #111; }
+    .deck-header h1, .option-meta h2 { color: #111; }
+    .deck-header .lede, .option-meta .pitch, .talking p { color: #333; }
+    .option { border-color: #ccc; background: #fafafa; break-inside: avoid; }
+    .preview-frame { background: #eee; }
+  }
+</style>
+</head>
+<body>
+
+<header class="deck-header">
+  <p class="eyebrow">St James Maths · Department meeting</p>
+  <h1>Four style directions for the Maths Hub</h1>
+  <p class="lede">
+    Visual options for restyling Schemes of Work, staff pages, and year indexes.
+    Year-group colours stay the same in every option so teachers keep their mental map.
+    Classroom revision boards and the mastery wheel can keep their own look, or adopt the winner later.
+  </p>
+  <div class="constants">
+    <span>Kept across all four:</span>
+    <span class="year-chip"><i style="background:var(--y7)"></i>Y7</span>
+    <span class="year-chip"><i style="background:var(--y8)"></i>Y8</span>
+    <span class="year-chip"><i style="background:var(--y9)"></i>Y9</span>
+    <span class="year-chip"><i style="background:var(--y10)"></i>Y10</span>
+    <span class="year-chip"><i style="background:var(--y11)"></i>Y11</span>
+  </div>
+</header>
+
+<main class="board">
+
+  <!-- A -->
+  <article class="option a">
+    <div class="option-meta">
+      <p class="tag">Option A</p>
+      <h2>Precision Studio</h2>
+      <p class="pitch">Cool, technical, curriculum-software clarity. Feels like a modern tool, not a school intranet.</p>
+      <div class="swatches" aria-label="Palette">
+        <div class="swatch" style="background:#0f172a" title="Ink"></div>
+        <div class="swatch" style="background:#f4f6f8" title="Page"></div>
+        <div class="swatch" style="background:#ffffff" title="Card"></div>
+        <div class="swatch" style="background:#0d9488" title="Accent teal"></div>
+        <div class="swatch" style="background:#d0d7e2" title="Rule"></div>
+      </div>
+      <p class="type-note"><strong>Type:</strong> IBM Plex Sans · IBM Plex Mono · 2px corners</p>
+    </div>
+    <div class="preview-frame">
+      <div class="mini" aria-hidden="true">
+        <div class="mini-header">
+          <div class="brand">Maths Schemes of Work</div>
+          <div class="sub">St James School · Ted Wragg MAT</div>
+        </div>
+        <div class="mini-body">
+          <div class="mini-search">Search topics across years…</div>
+          <div class="mini-grid">
+            <div class="mini-card y7"><h3>Year 7</h3><p>Live · Cycles 1–3</p></div>
+            <div class="mini-card y8"><h3>Year 8</h3><p>Live · Cycles 1–3</p></div>
+            <div class="mini-card y9"><h3>Year 9</h3><p>Live · Cycles 1–3</p></div>
+            <div class="mini-card y10"><h3>Year 10</h3><p>Foundation · Higher</p></div>
+          </div>
+          <div class="mini-cta">Open staff area</div>
+        </div>
+      </div>
+    </div>
+    <div class="talking">
+      <p><strong>Why it works:</strong> Aligns with the mastery wheel’s Plex fonts; reads as one coherent product.</p>
+      <p><strong>Watch-out:</strong> Can feel cool/clinical if colour is underused on dense year pages.</p>
+      <p class="fit">Fits if we want: <em>a sharp professional tool staff are proud to leave open on the board.</em></p>
+    </div>
+  </article>
+
+  <!-- B -->
+  <article class="option b">
+    <div class="option-meta">
+      <p class="tag">Option B</p>
+      <h2>Chalk &amp; Ink</h2>
+      <p class="pitch">Warm paper, deep chalkboard green, serif titles. Feels like a maths department, not a SaaS app.</p>
+      <div class="swatches" aria-label="Palette">
+        <div class="swatch" style="background:#14532d" title="Chalkboard"></div>
+        <div class="swatch" style="background:#f0ebe3" title="Paper"></div>
+        <div class="swatch" style="background:#faf7f2" title="Card"></div>
+        <div class="swatch" style="background:#1c1917" title="Ink"></div>
+        <div class="swatch" style="background:#d6cfc3" title="Rule"></div>
+      </div>
+      <p class="type-note"><strong>Type:</strong> Source Serif 4 · Source Sans 3 · soft 3px corners</p>
+    </div>
+    <div class="preview-frame">
+      <div class="mini" aria-hidden="true">
+        <div class="mini-header">
+          <div class="brand">Maths Schemes of Work</div>
+          <div class="sub">St James School · Ted Wragg MAT</div>
+        </div>
+        <div class="mini-body">
+          <div class="mini-search">Search topics across years…</div>
+          <div class="mini-grid">
+            <div class="mini-card y7"><h3>Year 7</h3><p>Live · Cycles 1–3</p></div>
+            <div class="mini-card y8"><h3>Year 8</h3><p>Live · Cycles 1–3</p></div>
+            <div class="mini-card y9"><h3>Year 9</h3><p>Live · Cycles 1–3</p></div>
+            <div class="mini-card y10"><h3>Year 10</h3><p>Foundation · Higher</p></div>
+          </div>
+          <div class="mini-cta">Open staff area</div>
+        </div>
+      </div>
+    </div>
+    <div class="talking">
+      <p><strong>Why it works:</strong> Distinctive department identity; readable and calm for long planning sessions.</p>
+      <p><strong>Watch-out:</strong> Less “projector punch” than Night Projector; serif titles need care at small sizes.</p>
+      <p class="fit">Fits if we want: <em>something that feels owned by Maths, not by IT.</em></p>
+    </div>
+  </article>
+
+  <!-- C -->
+  <article class="option c">
+    <div class="option-meta">
+      <p class="tag">Option C</p>
+      <h2>Night Projector</h2>
+      <p class="pitch">Black chrome, amber signal, zero radius. Same language as the Do Now / revision boards.</p>
+      <div class="swatches" aria-label="Palette">
+        <div class="swatch" style="background:#111111" title="Chrome"></div>
+        <div class="swatch" style="background:#e8eaed" title="Page"></div>
+        <div class="swatch" style="background:#ffffff" title="Card"></div>
+        <div class="swatch" style="background:#f5a623" title="Signal amber"></div>
+        <div class="swatch" style="background:#111111" title="Ink"></div>
+      </div>
+      <p class="type-note"><strong>Type:</strong> Outfit · JetBrains Mono · square corners</p>
+    </div>
+    <div class="preview-frame">
+      <div class="mini" aria-hidden="true">
+        <div class="mini-header">
+          <div class="brand">Maths Schemes of Work</div>
+          <div class="sub">St James School · Ted Wragg MAT</div>
+        </div>
+        <div class="mini-body">
+          <div class="mini-search">Search topics across years…</div>
+          <div class="mini-grid">
+            <div class="mini-card y7"><h3>Year 7</h3><p>Live · Cycles 1–3</p></div>
+            <div class="mini-card y8"><h3>Year 8</h3><p>Live · Cycles 1–3</p></div>
+            <div class="mini-card y9"><h3>Year 9</h3><p>Live · Cycles 1–3</p></div>
+            <div class="mini-card y10"><h3>Year 10</h3><p>Foundation · Higher</p></div>
+          </div>
+          <div class="mini-cta">Open staff area</div>
+        </div>
+      </div>
+    </div>
+    <div class="talking">
+      <p><strong>Why it works:</strong> One visual system from hub → classroom board; high contrast on IWBs.</p>
+      <p><strong>Watch-out:</strong> Harder / more industrial for long desk work; amber can fight year colours if overused.</p>
+      <p class="fit">Fits if we want: <em>the hub and the board to feel like the same product.</em></p>
+    </div>
+  </article>
+
+  <!-- D -->
+  <article class="option d">
+    <div class="option-meta">
+      <p class="tag">Option D</p>
+      <h2>Coastal Atlas</h2>
+      <p class="pitch">Deep sea navy, soft blue-grey paper, expressive display type. Local character without maritime kitsch.</p>
+      <div class="swatches" aria-label="Palette">
+        <div class="swatch" style="background:#1e4d6b" title="Sea navy"></div>
+        <div class="swatch" style="background:#eef2f5" title="Mist"></div>
+        <div class="swatch" style="background:#ffffff" title="Card"></div>
+        <div class="swatch" style="background:#1a2332" title="Ink"></div>
+        <div class="swatch" style="background:#c5d0da" title="Rule"></div>
+      </div>
+      <p class="type-note"><strong>Type:</strong> Fraunces · DM Sans · 8px corners</p>
+    </div>
+    <div class="preview-frame">
+      <div class="mini" aria-hidden="true">
+        <div class="mini-header">
+          <div class="brand">Maths Schemes of Work</div>
+          <div class="sub">St James School · Ted Wragg MAT</div>
+        </div>
+        <div class="mini-body">
+          <div class="mini-search">Search topics across years…</div>
+          <div class="mini-grid">
+            <div class="mini-card y7"><h3>Year 7</h3><p>Live · Cycles 1–3</p></div>
+            <div class="mini-card y8"><h3>Year 8</h3><p>Live · Cycles 1–3</p></div>
+            <div class="mini-card y9"><h3>Year 9</h3><p>Live · Cycles 1–3</p></div>
+            <div class="mini-card y10"><h3>Year 10</h3><p>Foundation · Higher</p></div>
+          </div>
+          <div class="mini-cta">Open staff area</div>
+        </div>
+      </div>
+    </div>
+    <div class="talking">
+      <p><strong>Why it works:</strong> Softest brand presence; friendly for new staff and visitors; still serious.</p>
+      <p><strong>Watch-out:</strong> Display font needs restraint on dense topic lists; furthest from current revision boards.</p>
+      <p class="fit">Fits if we want: <em>a welcoming St James face that still feels academic.</em></p>
+    </div>
+  </article>
+
+</main>
+
+<p class="footer-note">
+  <strong>How to vote tonight:</strong> Pick a favourite and a runner-up.
+  Scope suggestion if chosen: restyle hub home + year indexes + staff pages first;
+  leave revision boards and the mastery wheel as a second pass unless Option C wins (then unify boards in the same pass).
+  Current site stays live until a direction is agreed.
+</p>
+
+</body>
+</html>
