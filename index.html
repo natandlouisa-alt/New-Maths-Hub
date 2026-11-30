@@ -4,17 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Maths Schemes of Work · St James School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #1a1a1a;
-    --ink-mid: #555;
-    --ink-soft: #888;
-    --rule: #e2e2e2;
-    --bg: #f7f7f5;
+    --ink: #0f172a;
+    --ink-mid: #64748b;
+    --ink-soft: #94a3b8;
+    --rule: #d0d7e2;
+    --bg: #f4f6f8;
     --card-bg: #ffffff;
-    --radius: 4px;
-    --shadow: 0 2px 8px rgba(0,0,0,0.08);
-    --font-ui: 'Segoe UI', system-ui, Arial, sans-serif;
+    --radius: 2px;
+    --shadow: 0 2px 8px rgba(15,23,42,0.08);
+    --accent: #0d9488;
+    --font-ui: 'IBM Plex Sans', system-ui, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: var(--font-ui); background: var(--bg); color: var(--ink); min-height: 100vh; }
@@ -70,11 +74,12 @@
     opacity: 0.55;
   }
 
-  .y7::before { background: #16324f; }
-  .y8::before { background: #0d5c63; }
-  .y9::before { background: #6b4c9a; }
-  .y10::before { background: #9a4c4c; }
-  .y11::before { background: #4c6b9a; }
+  a.card.y7::before { background: #16324f; }
+  a.card.y8::before { background: #0d5c63; }
+  a.card.y9::before { background: #6b4c9a; }
+  a.card.y10::before { background: #9a4c4c; }
+  a.card.y11::before { background: #4c6b9a; }
+  a.wheel-tile.wheel::before,
   .wheel::before { background: #c07a1e; }
 
   .hwtracker-grid {
@@ -220,7 +225,7 @@
 </header>
 
 <main>
-  <a href="https://twmat.sharepoint.com/sites/STJMaths/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FSTJMaths%2FShared%20Documents%2F26%2D27%20Maths&amp;p=true" target="_blank" rel="noopener" style="display:flex; align-items:center; justify-content:space-between; gap:12px; background:#036c70; color:#fff; text-decoration:none; border-radius:4px; padding:16px 24px; margin-bottom:20px; box-shadow:0 2px 8px rgba(0,0,0,0.08); flex-wrap:wrap;">
+  <a href="https://twmat.sharepoint.com/sites/STJMaths/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FSTJMaths%2FShared%20Documents%2F26%2D27%20Maths&amp;p=true" target="_blank" rel="noopener" style="display:flex; align-items:center; justify-content:space-between; gap:12px; background:#0d9488; color:#fff; text-decoration:none; border-radius:2px; padding:16px 24px; margin-bottom:20px; box-shadow:0 2px 8px rgba(0,0,0,0.08); flex-wrap:wrap;">
     <div>
       <div style="font-size:16px; font-weight:700;">📁 Maths Sharepoint</div>
       <div style="font-size:13px; color:rgba(255,255,255,0.75); margin-top:2px;">Open the 26-27 Maths folder on SharePoint</div>
@@ -228,7 +233,7 @@
     <div style="font-size:14px; font-weight:700; white-space:nowrap;">Open ↗</div>
   </a>
 
-  <a href="/staff.html" style="display:flex; align-items:center; justify-content:space-between; gap:12px; background:#16324f; color:#fff; text-decoration:none; border-radius:4px; padding:16px 24px; margin-bottom:20px; box-shadow:0 2px 8px rgba(0,0,0,0.08); flex-wrap:wrap;">
+  <a href="/staff.html" style="display:flex; align-items:center; justify-content:space-between; gap:12px; background:#0f172a; color:#fff; text-decoration:none; border-radius:2px; padding:16px 24px; margin-bottom:20px; box-shadow:0 2px 8px rgba(0,0,0,0.08); flex-wrap:wrap;">
     <div>
       <div style="font-size:16px; font-weight:700;">🔒 Staff Area</div>
       <div style="font-size:13px; color:rgba(255,255,255,0.75); margin-top:2px;">Weekly exam practice, careers, pupil passports, trip planning, and more</div>
@@ -285,18 +290,18 @@
     </a>
   </div>
 
-  <div style="background:#fff; border:1px solid var(--rule); border-radius:4px; padding:16px 20px; margin-top:20px; margin-bottom:20px; box-shadow:0 2px 8px rgba(0,0,0,0.08);">
+  <div style="background:#fff; border:1px solid var(--rule); border-radius:2px; padding:16px 20px; margin-top:20px; margin-bottom:20px; box-shadow:0 2px 8px rgba(0,0,0,0.08);">
     <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; flex-wrap:wrap;">
       <div style="font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.03em; color:var(--ink-mid);">📊 Homework Tracker</div>
-      <a href="https://twmat.sharepoint.com/:w:/s/STJMaths/IQDoIv1K29OgSprTFO46i3LdAccyjw4K0GSXVQZQPdj2-qQ?e=0NYttI" target="_blank" rel="noopener" style="font-size:11.5px; font-weight:700; color:var(--ink-mid); text-decoration:none; border:1px solid var(--rule); border-radius:4px; padding:4px 10px; white-space:nowrap;">📋 Homework Policy ↗</a>
+      <a href="https://twmat.sharepoint.com/:w:/s/STJMaths/IQDoIv1K29OgSprTFO46i3LdAccyjw4K0GSXVQZQPdj2-qQ?e=0NYttI" target="_blank" rel="noopener" style="font-size:11.5px; font-weight:700; color:var(--ink-mid); text-decoration:none; border:1px solid var(--rule); border-radius:2px; padding:4px 10px; white-space:nowrap;">📋 Homework Policy ↗</a>
     </div>
     <div class="hwtracker-grid">
-      <a href="https://twmat.sharepoint.com/:x:/s/STJMaths/IQBR-kVfvA5pS7MwK8njgEOcAZfdnTFGOxCGLMgioRPmdw4?e=MGbpiK" target="_blank" rel="noopener" style="display:flex; align-items:center; justify-content:center; text-align:center; background:#16324f; color:#fff; text-decoration:none; font-size:13px; font-weight:700; border-radius:4px; padding:14px 8px;">Year 7</a>
-      <a href="https://twmat.sharepoint.com/:x:/s/STJMaths/IQCacC6wXLc0T41lvc06Wq7_ASuKSENFEa_7lVAod5w3MFA?e=jiLwC0" target="_blank" rel="noopener" style="display:flex; align-items:center; justify-content:center; text-align:center; background:#0d5c63; color:#fff; text-decoration:none; font-size:13px; font-weight:700; border-radius:4px; padding:14px 8px;">Year 8</a>
-      <a href="https://twmat.sharepoint.com/:x:/s/STJMaths/IQAeiZrcUylITa2Kp7zyq4hTAUGTHd813Qdr98QdzsXPvow?e=4Hpxex" target="_blank" rel="noopener" style="display:flex; align-items:center; justify-content:center; text-align:center; background:#6b4c9a; color:#fff; text-decoration:none; font-size:13px; font-weight:700; border-radius:4px; padding:14px 8px;">Year 9</a>
-      <a href="https://twmat.sharepoint.com/:x:/s/STJMaths/IQCW_ni7_vePQrVW1dBKHEZUAXsAZZw4UfN_M7peHAO07RI?e=lcnkfZ" target="_blank" rel="noopener" style="display:flex; align-items:center; justify-content:center; text-align:center; background:#9a4c4c; color:#fff; text-decoration:none; font-size:13px; font-weight:700; border-radius:4px; padding:14px 8px;">Year 10</a>
-      <a href="https://twmat.sharepoint.com/:x:/s/STJMaths/IQDnm0PBHt_JRr1NOWm9oyXoAcl3SuvrDIQUydcmXgmk1zA?e=NjAaSv" target="_blank" rel="noopener" style="display:flex; align-items:center; justify-content:center; text-align:center; background:#4c6b9a; color:#fff; text-decoration:none; font-size:13px; font-weight:700; border-radius:4px; padding:14px 8px;">Year 11</a>
-      <a href="https://twmat.sharepoint.com/:x:/s/STJMaths/IQBYLGiwXoMVRYZFmtaDea6NAYe5_0oXMRTyDR2eeeFUrgQ?e=KTiJiF" target="_blank" rel="noopener" style="display:flex; align-items:center; justify-content:center; text-align:center; background:#8a8a8a; color:#fff; text-decoration:none; font-size:13px; font-weight:700; border-radius:4px; padding:14px 8px;">Not Done Log</a>
+      <a href="https://twmat.sharepoint.com/:x:/s/STJMaths/IQBR-kVfvA5pS7MwK8njgEOcAZfdnTFGOxCGLMgioRPmdw4?e=MGbpiK" target="_blank" rel="noopener" style="display:flex; align-items:center; justify-content:center; text-align:center; background:#16324f; color:#fff; text-decoration:none; font-size:13px; font-weight:700; border-radius:2px; padding:14px 8px;">Year 7</a>
+      <a href="https://twmat.sharepoint.com/:x:/s/STJMaths/IQCacC6wXLc0T41lvc06Wq7_ASuKSENFEa_7lVAod5w3MFA?e=jiLwC0" target="_blank" rel="noopener" style="display:flex; align-items:center; justify-content:center; text-align:center; background:#0d5c63; color:#fff; text-decoration:none; font-size:13px; font-weight:700; border-radius:2px; padding:14px 8px;">Year 8</a>
+      <a href="https://twmat.sharepoint.com/:x:/s/STJMaths/IQAeiZrcUylITa2Kp7zyq4hTAUGTHd813Qdr98QdzsXPvow?e=4Hpxex" target="_blank" rel="noopener" style="display:flex; align-items:center; justify-content:center; text-align:center; background:#6b4c9a; color:#fff; text-decoration:none; font-size:13px; font-weight:700; border-radius:2px; padding:14px 8px;">Year 9</a>
+      <a href="https://twmat.sharepoint.com/:x:/s/STJMaths/IQCW_ni7_vePQrVW1dBKHEZUAXsAZZw4UfN_M7peHAO07RI?e=lcnkfZ" target="_blank" rel="noopener" style="display:flex; align-items:center; justify-content:center; text-align:center; background:#9a4c4c; color:#fff; text-decoration:none; font-size:13px; font-weight:700; border-radius:2px; padding:14px 8px;">Year 10</a>
+      <a href="https://twmat.sharepoint.com/:x:/s/STJMaths/IQDnm0PBHt_JRr1NOWm9oyXoAcl3SuvrDIQUydcmXgmk1zA?e=NjAaSv" target="_blank" rel="noopener" style="display:flex; align-items:center; justify-content:center; text-align:center; background:#4c6b9a; color:#fff; text-decoration:none; font-size:13px; font-weight:700; border-radius:2px; padding:14px 8px;">Year 11</a>
+      <a href="https://twmat.sharepoint.com/:x:/s/STJMaths/IQBYLGiwXoMVRYZFmtaDea6NAYe5_0oXMRTyDR2eeeFUrgQ?e=KTiJiF" target="_blank" rel="noopener" style="display:flex; align-items:center; justify-content:center; text-align:center; background:#8a8a8a; color:#fff; text-decoration:none; font-size:13px; font-weight:700; border-radius:2px; padding:14px 8px;">Not Done Log</a>
     </div>
   </div>
 
@@ -431,7 +436,7 @@
   background: var(--ink); color: #fff;
   border-top: 3px solid #2a4a6f;
   padding: 18px 32px 20px;
-  font-family: 'Segoe UI', system-ui, Arial, sans-serif;
+  font-family: var(--font-ui);
 }
 #weeklyBanner .wb-title {
   font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
