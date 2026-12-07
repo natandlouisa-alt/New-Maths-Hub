@@ -140,8 +140,8 @@ header .sub { font-size: 12px; color: rgba(255,255,255,0.4); }
 }
 .view.active#view-examdisplay { display: flex; }
 .exam-grid {
-  display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
-  flex: 1;
+  display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  flex: 1; min-height: 0;
   border-left: 2px solid #000; border-right: 2px solid #000; border-bottom: 2px solid #000;
 }
 .exam-q-card {
@@ -150,6 +150,8 @@ header .sub { font-size: 12px; color: rgba(255,255,255,0.4); }
   border-bottom: 1px solid #e8e8e8;
   cursor: pointer;
   transition: background 0.15s;
+  min-height: 0;
+  overflow-y: auto;
 }
 .exam-q-card:hover { background: #fafafa; }
 .exam-q-card.revealed { background: #f6f6f6; }
@@ -520,6 +522,12 @@ header .sub { font-size: 12px; color: rgba(255,255,255,0.4); }
 .exam-q{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;background:#f0f4ff;border:1px solid #c5d0e8;border-radius:var(--radius);font-size:12px;line-height:1.6;color:var(--ink);}
 .exam-q .q-num{font-weight:700;color:var(--c1);flex-shrink:0;}
 .exam-q .q-marks{margin-left:auto;font-size:10px;font-weight:700;color:var(--ink-soft);background:#dde4f5;padding:1px 7px;border-radius:10px;white-space:nowrap;flex-shrink:0;}
+.ptbl{border-collapse:collapse;width:auto;max-width:100%;margin:6px 0;font-size:14px}
+.ptbl td,.ptbl th{border:1px solid #ccc;padding:3px 8px;text-align:center;white-space:nowrap}
+.ptbl th{background:#f4f4f2;font-weight:700}
+.ptbl td.hi{background:#fff3e0;font-weight:700;color:#c07010}
+.exam-q .ptbl{font-size:12px}
+.focus1-q .ptbl{font-size:0.42em}
 
 /* ── Min Varied pill — active/clickable state ───────────── */
 .resource-pill.idq-active,.resource-pill.ppt-active,.resource-pill.exam-active{cursor:pointer;transition:background 0.15s,color 0.15s,transform 0.1s;}
@@ -2382,13 +2390,13 @@ const EXAM_DATA = {
       "A train leaves at 08:47 and arrives at 10:23 How long is the journey? (2 marks)",
       "A bus departs at 14:35 and arrives at 16:08 How many minutes is this? (2 marks)",
       "A film starts at 7:45 pm and lasts 2 hours 35 minutes When does it end? (2 marks)",
-      "Using the timetable, find the earliest bus after 10:30 that arrives before noon (3 marks)"
+      "<div style='flex:1;min-width:0'>Find the earliest bus that leaves Town after 10:30 and arrives at School before noon.<br>The timetable shows buses from Town to School.<table class='ptbl'><tr><th>Stop</th><th>Bus 1</th><th>Bus 2</th><th>Bus 3</th><th>Bus 4</th></tr><tr><th>Town</th><td>10:15</td><td>10:40</td><td>11:05</td><td>11:25</td></tr><tr><th>Park</th><td>10:32</td><td>10:57</td><td>11:22</td><td>11:42</td></tr><tr><th>School</th><td>10:50</td><td>11:15</td><td>11:40</td><td>12:00</td></tr></table></div> (3 marks)"
     ],
     "answers": [
       "10:23 − 08:47 = 1 hour 36 minutes",
       "16:08 − 14:35 = 93 minutes",
       "7:45 pm + 2 hours 35 minutes = 10:20 pm",
-      "Answer depends on the specific timetable shown — find the first listed departure time after 10:30 and check its arrival time is before 12:00"
+      "Buses leaving Town after 10:30: 10:40, 11:05 and 11:25<br>10:40 arrives at School at 11:15 (before noon)<br>11:05 arrives at School at 11:40 (before noon)<br>11:25 arrives at School at 12:00 (not before noon)<br><strong>10:40, arrives 11:15</strong>"
     ]
   },
   "clocks-cal": {
